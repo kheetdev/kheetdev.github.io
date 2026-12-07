@@ -532,7 +532,7 @@
 
     function layout(){
       var w = stage.clientWidth || 1;
-      baseScale = Math.min(0.88, Math.max(0.6, w / 560));
+      baseScale = Math.min(1.0, Math.max(0.62, w / 520));
       if(group){ group.position.x = baseX; group.scale.setScalar(baseScale); }
     }
 
@@ -589,7 +589,7 @@
       camera.position.set(0, 0.3, 7.0);
 
       group = new THREE.Group();
-      group.rotation.set(0.34, 0, -0.14);
+      group.rotation.set(0.52, 0.3, -0.16);
       scene.add(group);
 
       var pts = [], N = 200, i, t;
