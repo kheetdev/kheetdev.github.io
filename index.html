@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خيط — أمن معلومات بالعربي، في دقيقة</title>
+<meta name="description" content="خيط بيشرح كل يوم مشكلة أمان رقمية واحدة في فيديو قصير: الاحتيال على التليفون، الكلمات السر، الروابط المشبوهة. بالعربي، ومجاني بالكامل.">
+<meta name="theme-color" content="#080D16">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="خيط — أمن معلومات بالعربي، في دقيقة">
+<meta property="og:description" content="مشكلة أمان واحدة كل يوم، في فيديو قصير بالعربي. مجاني بالكامل.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080D16'/%3E%3Cpath d='M12 46c10 0 12-28 22-28 8 0 10 12 18 12' fill='none' stroke='%235CC8FF' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='46' r='4.5' fill='%23FFC46B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+
+  :root{
+    --ink:#080D16;
+    --ink-2:#0C1420;
+    --card:#101A2B;
+    --line:rgba(255,255,255,.09);
+    --line-strong:rgba(255,255,255,.18);
+    --text:#EDF2F9;
+    --muted:#98A7BD;
+    --accent:#5CC8FF;
+    --accent-soft:rgba(92,200,255,.12);
+    --warm:#FFC46B;
+    --radius:18px;
+    --wrap:1080px;
+  }
+
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 560px at 85% -12%, #14273F 0%, transparent 62%),
+      radial-gradient(820px 460px at 8% -6%, #101D2F 0%, transparent 58%),
+      var(--ink);
+    color:var(--text);
+    font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+    font-weight:400;
+    line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{line-height:1.35;margin:0;font-weight:600;letter-spacing:0}
+  p{margin:0}
+  ul{margin:0;padding:0;list-style:none}
+
+  .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 24px}
+  .skip{position:absolute;right:-9999px;top:0;background:var(--accent);color:#04121C;padding:10px 16px;border-radius:0 0 10px 10px;z-index:100}
+  .skip:focus{right:16px}
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(8,13,22,.72);
+    backdrop-filter:saturate(140%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem}
+  .brand svg{display:block}
+  .site-nav{display:flex;align-items:center;gap:26px;font-size:.95rem;color:var(--muted)}
+  .site-nav a{transition:color .15s ease}
+  .site-nav a:hover,.site-nav a:focus-visible{color:var(--text)}
+  @media (max-width:620px){
+    .site-nav{gap:16px;font-size:.88rem}
+    .header-inner{height:60px}
+  }
+  @media (max-width:430px){
+    .site-nav a:nth-child(2){display:none}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:84px 0 64px}
+  .hero-thread{position:absolute;inset-inline-start:-40px;top:-10px;width:620px;max-width:70vw;opacity:.5;pointer-events:none}
+  .hero-inner{position:relative;max-width:720px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.85rem;color:var(--accent);
+    background:var(--accent-soft);
+    border:1px solid rgba(92,200,255,.22);
+    padding:5px 12px;border-radius:999px;margin-bottom:22px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  h1{font-size:clamp(2rem,5.2vw,3.4rem);font-weight:700;letter-spacing:-.01em}
+  h1 .thin{color:var(--muted);font-weight:500}
+  .lead{margin-top:20px;font-size:clamp(1rem,1.6vw,1.12rem);color:#C6D2E2;max-width:60ch}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:12px 22px;border-radius:12px;font-weight:600;font-size:.98rem;
+    border:1px solid transparent;transition:transform .15s ease,background .15s ease,border-color .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--accent);color:#04121C}
+  .btn-primary:hover{background:#7AD6FF}
+  .btn-ghost{border-color:var(--line-strong);color:var(--text);background:rgba(255,255,255,.02)}
+  .btn-ghost:hover{border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.05)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;font-size:.88rem;color:var(--muted)}
+  .chips li{display:flex;align-items:center;gap:7px}
+  .chips li::before{content:"";width:5px;height:5px;border-radius:50%;background:rgba(255,196,107,.85)}
+
+  /* ---------- sections ---------- */
+  section{padding:66px 0}
+  .section-head{max-width:640px;margin-bottom:34px}
+  .kicker{font-size:.85rem;color:var(--accent);letter-spacing:.02em;margin-bottom:10px}
+  h2{font-size:clamp(1.5rem,3vw,2.05rem)}
+  .section-head p{margin-top:12px;color:var(--muted);font-size:1rem}
+
+  /* ---------- tool cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+  .card{
+    position:relative;
+    background:linear-gradient(180deg,var(--card) 0%,var(--ink-2) 100%);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px 24px 22px;
+    transition:border-color .18s ease,transform .18s ease;
+  }
+  .card:hover{border-color:rgba(92,200,255,.38);transform:translateY(-2px)}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .badge{
+    font-size:.78rem;font-weight:600;color:var(--warm);
+    background:rgba(255,196,107,.1);border:1px solid rgba(255,196,107,.24);
+    padding:3px 11px;border-radius:999px;
+  }
+  .duration{font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .duration svg{opacity:.75}
+  .card h3{font-size:1.22rem;margin-bottom:8px}
+  .card .summary{color:#B9C6D8;font-size:.96rem}
+  .points{margin-top:16px;display:grid;gap:10px;font-size:.92rem;color:var(--muted)}
+  .points li{position:relative;padding-inline-start:18px;line-height:1.7}
+  .points li::before{
+    content:"";position:absolute;inset-inline-start:0;top:.62em;
+    width:7px;height:7px;border-radius:2px;background:rgba(92,200,255,.55);
+  }
+  .card-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+  .chip-link{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:.85rem;color:#D7E3F2;
+    border:1px solid var(--line-strong);border-radius:9px;padding:6px 12px;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .chip-link:hover{border-color:rgba(92,200,255,.5);background:rgba(92,200,255,.08)}
+  .card-next{
+    display:flex;flex-direction:column;justify-content:center;gap:10px;
+    border-style:dashed;border-color:rgba(255,255,255,.16);background:transparent;
+  }
+  .card-next:hover{border-color:rgba(255,255,255,.24);transform:none}
+  .card-next h3{font-size:1.05rem;font-weight:600;color:#DCE6F3}
+  .card-next p{color:var(--muted);font-size:.92rem}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:start}
+  .about-copy p + p{margin-top:16px}
+  .about-copy p{color:#C1CEDF}
+  .features{display:grid;gap:14px}
+  .feature{
+    border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+    background:rgba(255,255,255,.02);
+  }
+  .feature h3{font-size:1rem;margin-bottom:4px;color:#E6EEF9}
+  .feature p{font-size:.9rem;color:var(--muted);line-height:1.7}
+  @media (max-width:820px){
+    .about-grid{grid-template-columns:1fr;gap:26px}
+    .hero{padding:60px 0 40px}
+    section{padding:52px 0}
+  }
+
+  /* ---------- social ---------- */
+  .social-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+  .social{
+    display:flex;align-items:center;gap:14px;
+    border:1px solid var(--line);border-radius:14px;padding:15px 17px;
+    background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));
+    transition:border-color .15s ease,background .15s ease;
+  }
+  a.social:hover{border-color:rgba(92,200,255,.45);background:rgba(92,200,255,.07)}
+  .social .icon{
+    flex:0 0 auto;width:40px;height:40px;border-radius:11px;
+    display:grid;place-items:center;
+    background:rgba(255,255,255,.05);border:1px solid var(--line);color:#DCE7F5;
+  }
+  .social .meta{min-width:0}
+  .social .name{font-size:.97rem;font-weight:600}
+  .social .handle{font-size:.83rem;color:var(--muted);direction:ltr;text-align:start;unicode-bidi:embed}
+  .social .arrow{margin-inline-start:auto;color:var(--muted);opacity:.7;font-size:1rem}
+  .social.is-soon{opacity:.72}
+  .soon-badge{
+    margin-inline-start:auto;font-size:.75rem;color:var(--warm);
+    border:1px solid rgba(255,196,107,.3);background:rgba(255,196,107,.08);
+    padding:2px 9px;border-radius:999px;
+  }
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:26px}
+  .foot-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;font-size:.88rem;color:var(--muted)}
+  .foot-inner a:hover{color:var(--text)}
+  .foot-brand{display:flex;align-items:center;gap:9px;color:#DCE7F5;font-weight:600}
+
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="خيط — أعلى الصفحة">
+      <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="rgba(92,200,255,.1)" stroke="rgba(92,200,255,.3)"/>
+        <path d="M12 46c10 0 12-28 22-28 8 0 10 12 18 12" fill="none" stroke="#5CC8FF" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="12" cy="46" r="4" fill="#FFC46B"/>
+      </svg>
+      <span>خيط</span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل في الصفحة">
+      <a href="#tools">اللي اتشرح</a>
+      <a href="#about">عن خيط</a>
+      <a href="#follow">تابعنا</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <svg class="hero-thread" viewBox="0 0 620 320" fill="none" aria-hidden="true">
+      <path d="M-20 250C110 250 130 60 250 60s120 150 260 150 130-90 200-90" stroke="url(#g1)" stroke-width="1.5"/>
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="620" y2="0" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#5CC8FF" stop-opacity="0"/>
+          <stop offset=".35" stop-color="#5CC8FF" stop-opacity=".55"/>
+          <stop offset=".75" stop-color="#5CC8FF" stop-opacity=".18"/>
+          <stop offset="1" stop-color="#5CC8FF" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <div class="wrap hero-inner">
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>أمن معلومات بالعربي</span>
+      <h1>كل يوم حاجة واحدة،<br><span class="thin">في دقيقة.</span></h1>
+      <p class="lead">
+        مكالمة بتقول إنها من البنك. رابط بيطلب بياناتك. كلمة سر واحدة على كل حساباتك.
+        خيط بيشرح مشكلة أمان واحدة كل يوم، بالعربي، في فيديو قصير — وإيه اللي تعمله بالظبط.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#tools">شوف اللي اتشرح</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/kheet_ar/" target="_blank" rel="noopener">تابعنا على إنستجرام</a>
+      </div>
+      <ul class="chips" aria-label="خصائص المحتوى">
+        <li>مجاني بالكامل</li>
+        <li>بالعربي</li>
+        <li>فيديو واحد في الدقيقة</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">الأدوات والحيل اللي اتشرحت</p>
+        <h2>اللي اتشرح لحد دلوقتي</h2>
+        <p>كل حلقة بتشرح مشكلة واحدة وطريقة التعامل معاها، والقايمة بتزيد كل يوم.</p>
+      </div>
+      <div class="grid" id="tool-grid"></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="about-copy">
+        <p class="kicker">عن خيط</p>
+        <h2>مشروع بيحوّل الكلام المخيف لحاجة تعملها</h2>
+        <p>
+          كل يوم بنسمع عن ناس اتسرقت فلوسها أو حساباتها اتخترقت، والسبب في الأغلب حاجة بسيطة:
+          كود اتقال على التليفون، رابط اتفتح، أو كلمة سر متكررة. خيط بياخد مشكلة واحدة من دول كل يوم
+          ويشرحها ببساطة: إيه اللي بيحصل، إزاي تعرف إنه بيحصل معاك، وإيه اللي تعمله في نفس اللحظة.
+        </p>
+        <p>
+          مفيش مصطلحات معقدة ومفيش تخويف. الحلقة قصيرة على قد ما تقدر تخلصها وأنت واقف،
+          وكل اللي بتقوله موجود هنا على الموقع بشكل مرتب عشان ترجعله وقت الحاجة.
+        </p>
+        <p>
+          المحتوى والموقع مجانيين بالكامل: مفيش اشتراك، ولا محتوى مدفوع، ولا إعلانات.
+          وكود الموقع مفتوح على جيتهاب لو حد عايز يشوفه أو يبني عليه.
+        </p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <h3>في دقيقة</h3>
+          <p>حلقة واحدة قصيرة، من غير مقدمات طويلة ولا حشو.</p>
+        </div>
+        <div class="feature">
+          <h3>بالعربي</h3>
+          <p>شرح بلغتك، بمصطلحات تفهمها من أول مرة.</p>
+        </div>
+        <div class="feature">
+          <h3>مجاني</h3>
+          <p>الفيديوهات والحسابات والموقع، كله مفتوح للكل بدون مقابل.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="follow">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">الحسابات</p>
+        <h2>تابعنا على المنصات</h2>
+        <p>الفيديوهات بتنزل على كل المنصات بنفس الاسم <span dir="ltr">kheet_ar</span>.</p>
+      </div>
+      <div class="social-grid" id="social-grid"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span class="foot-brand">
+      <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M12 46c10 0 12-28 22-28 8 0 10 12 18 12" fill="none" stroke="#5CC8FF" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="12" cy="46" r="4.5" fill="#FFC46B"/>
+      </svg>
+      خيط — كل يوم حاجة واحدة، في دقيقة.
+    </span>
+    <span>© <span id="year">2026</span> خيط · <a href="https://github.com/kheetdev" target="_blank" rel="noopener">الكود مفتوح على جيتهاب</a></span>
+  </div>
+</footer>
+
+<script>
+  /* ==========================================================
+     القايمة بتاعت الحلقات. عشان تضيف أداة جديدة، ضيف عنصر جديد
+     في أول المصفوفة بنفس الشكل ده:
+     {
+       type: "نوع المشكلة",          // مثال: احتيال / كلمات سر / حسابات
+       title: "اسم الأداة أو الحيلة",
+       duration: "49 ثانية",
+       summary: "سطر واحد بيقول المشكلة",
+       points: ["خطوة", "خطوة", "خطوة"],
+       links: [{ label: "إنستجرام", url: "..." }]
+     }
+     ========================================================== */
+  const TOOLS = [
+    {
+      type: "احتيال",
+      title: "الاحتيال بالكود (OTP)",
+      duration: "49 ثانية",
+      summary: "حد بيتصل بيك ويقول إنه من البنك وعايز الكود اللي وصلك في رسالة، بحجة إنه بيأكد عملية أو بيوقف عملية مشبوهة.",
+      points: [
+        "البنك مش بيطلب منك الكود على التليفون، ومش بيطلب منك تقفل الخط.",
+        "الكود زي مفتاح شقتك: اللي معاه بيدخل، مهما كان الكلام مقنع.",
+        "لو اديت أي كود: اتصل بالبنك فورًا، أوقف الكارت، وغيّر كلمة السر من جهاز واثق."
+      ],
+      links: [
+        { label: "إنستجرام", url: "https://www.instagram.com/kheet_ar/" },
+        { label: "إكس", url: "https://x.com/kheet_ar" }
+      ]
+    }
+  ];
+
+  /* حسابات المنصات. لو حساب لسه بيتفتح، خلي soon: true */
+  const SOCIAL = [
+    { name: "إنستجرام", handle: "@kheet_ar", url: "https://www.instagram.com/kheet_ar/", icon: "instagram" },
+    { name: "إكس", handle: "@kheet_ar", url: "https://x.com/kheet_ar", icon: "x" },
+    { name: "تيك توك", handle: "@kheet_ar", url: "https://www.tiktok.com/@kheet_ar", icon: "tiktok", soon: true },
+    { name: "يوتيوب", handle: "@kheet_ar", url: "https://www.youtube.com/@kheet_ar", icon: "youtube", soon: true },
+    { name: "جيتهاب", handle: "kheetdev", url: "https://github.com/kheetdev", icon: "github" }
+  ];
+
+  const ICONS = {
+    instagram: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>',
+    x: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"/></svg>',
+    tiktok: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M14 4v9.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 6.2A4.6 4.6 0 0 0 18.5 10"/></svg>',
+    youtube: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5l4.5 2.5-4.5 2.5z" fill="currentColor" stroke="none"/></svg>',
+    github: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="6.5" cy="6" r="2.5"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M6.5 8.5v7M17.5 11.5c0 3.2-3 3.5-5.5 4.2-2 .6-3 1.1-3 2.3"/></svg>'
+  };
+
+  const clock = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>';
+
+  function toolCard(t){
+    const links = (t.links || []).map(l =>
+      '<a class="chip-link" href="' + l.url + '" target="_blank" rel="noopener">' + l.label + '</a>'
+    ).join('');
+    const points = (t.points || []).map(p => '<li>' + p + '</li>').join('');
+    return '' +
+      '<article class="card">' +
+        '<div class="card-top">' +
+          '<span class="badge">' + t.type + '</span>' +
+          '<span class="duration">' + clock + (t.duration || '') + '</span>' +
+        '</div>' +
+        '<h3>' + t.title + '</h3>' +
+        '<p class="summary">' + t.summary + '</p>' +
+        (points ? '<ul class="points">' + points + '</ul>' : '') +
+        (links ? '<div class="card-links">' + links + '</div>' : '') +
+      '</article>';
+  }
+
+  function socialCard(s){
+    const inner =
+      '<span class="icon">' + (ICONS[s.icon] || '') + '</span>' +
+      '<span class="meta"><span class="name">' + s.name + '</span><br>' +
+      '<span class="handle">' + s.handle + '</span></span>' +
+      (s.soon ? '<span class="soon-badge">قريبًا</span>' : '<span class="arrow" aria-hidden="true">←</span>');
+
+    if (s.soon){
+      return '<div class="social is-soon">' + inner + '</div>';
+    }
+    return '<a class="social" href="' + s.url + '" target="_blank" rel="noopener">' + inner + '</a>';
+  }
+
+  document.getElementById('tool-grid').innerHTML =
+    TOOLS.map(toolCard).join('') +
+    '<article class="card card-next">' +
+      '<h3>حلقة جديدة كل يوم</h3>' +
+      '<p>كل أداة أو عملية احتيال بتتشرح بتتضاف هنا. تابعنا عشان متفوّتش اللي جاي.</p>' +
+      '<div class="card-links" style="border:0;padding-top:0;margin-top:14px">' +
+        '<a class="chip-link" href="https://www.instagram.com/kheet_ar/" target="_blank" rel="noopener">إنستجرام</a>' +
+        '<a class="chip-link" href="https://x.com/kheet_ar" target="_blank" rel="noopener">إكس</a>' +
+      '</div>' +
+    '</article>';
+
+  document.getElementById('social-grid').innerHTML = SOCIAL.map(socialCard).join('');
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
