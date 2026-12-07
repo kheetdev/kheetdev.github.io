@@ -426,7 +426,22 @@
       ],
       watch: { label: "شوف الحلقة على يوتيوب", url: "https://www.youtube.com/shorts/8gQNRzWRUi4" },
       links: [
+        { label: "إنستجرام", url: "https://www.instagram.com/reel/Dgqm6A_xpuI/" },
         { label: "إكس", url: "https://x.com/kheet_ar/status/2130076641154207960" }
+      ]
+    },
+    {
+      type: "احتيال",
+      title: "بيسلّم شاشتك: تطبيق التحكم عن بُعد",
+      summary: "حد بيتصل بيك ويقول إنه من البنك وعايزك تنزّل تطبيق صغير يساعده. التطبيق ده هو اللي بيسلّم شاشتك لحد تاني، ويشوف كل حاجة بتكتبها.",
+      points: [
+        "مفيش بنك بيطلب منك تنزّل تطبيق عشان يساعدك، ومفيش بنك بيطلب يشوف شاشتك.",
+        "التطبيق بيقرا الباسورد والكود اللي وصلك وانت بتكتبه، من غير ما تحس.",
+        "لو نزّلت تطبيق زي ده: افصل الجهاز من الإنترنت، شيل التطبيق، وغيّر كلمات السر من جهاز تاني، واتصل بالبنك."
+      ],
+      watch: { label: "شوف الحلقة على إنستجرام", url: "https://www.instagram.com/reel/DgqnT2jBa7l/" },
+      links: [
+        { label: "إكس", url: "https://x.com/kheet_ar/status/2130083364015128665" }
       ]
     }
   ];
@@ -464,7 +479,7 @@
       '<article class="card reveal">' +
         '<div class="card-top">' +
           '<span class="badge">' + t.type + '</span>' +
-          '<span class="duration">' + clock + (t.duration || '') + '</span>' +
+          (t.duration ? '<span class="duration">' + clock + t.duration + '</span>' : '') +
         '</div>' +
         '<h3>' + t.title + '</h3>' +
         '<p class="summary">' + t.summary + '</p>' +
