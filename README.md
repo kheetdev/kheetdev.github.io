@@ -19,11 +19,14 @@
     "إزاي تعرف إنه بيحصل معاك",
     "إيه اللي تعمله"
   ],
+  watch: { label: "شوف الحلقة على يوتيوب", url: "https://www.youtube.com/shorts/VIDEO_ID" },
   links: [
-    { label: "إنستجرام", url: "https://www.instagram.com/kheet_ar/" }
+    { label: "إكس", url: "https://x.com/kheet_ar/status/POST_ID" }
   ]
 }
 ```
+
+`watch` هو الزرار اللي بيفتح الفيديو نفسه، و`links` أي لينكات زيادة (البوستات، البروفايلات).
 
 القايمة بتظهر في قسم «اللي اتشرح لحد دلوقتي» بنفس ترتيبها في المصفوفة.
 
@@ -33,9 +36,9 @@
 | --- | --- |
 | إنستجرام | https://www.instagram.com/kheet_ar/ |
 | إكس | https://x.com/kheet_ar |
+| يوتيوب | https://www.youtube.com/@kheet_ar |
 | جيتهاب | https://github.com/kheetdev |
 | تيك توك | @kheet_ar (لسه بيتفتح) |
-| يوتيوب | @kheet_ar (لسه بيتفتح) |
 
 الحسابات دي موجودة كمان في مصفوفة `SOCIAL` جوه `index.html`. لما حساب يتفتح، شيل `soon: true` من العنصر بتاعه.
 
