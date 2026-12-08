@@ -1,0 +1,26 @@
+{
+  "episodes": [
+    {
+      "number": 1,
+      "title": "الكود اللي وصلك زي مفتاح شقتك",
+      "description": "لو حد اتصل بيك وقال إنه من البنك وعايز الكود اللي وصلك، ده مش البنك. البنك مش بيطلب منك الكود على التليفون، ومش بيطلب منك تقفل الخط.",
+      "date": "2026-12-08",
+      "links": {
+        "youtube": "https://www.youtube.com/shorts/8gQNRzWRUi4",
+        "instagram": "https://www.instagram.com/reel/Dgqm6A_xpuI/",
+        "x": "https://x.com/kheet_ar/status/2130076641154207960"
+      }
+    },
+    {
+      "number": 2,
+      "title": "التطبيق اللي بيسلّم شاشتك",
+      "description": "حد بيتصل بيك ويقول إنه من البنك وعايزك تنزّل تطبيق صغير يساعده. التطبيق ده هو اللي بيسلّم شاشتك، ويشوف الباسورد والكود وانت بتكتبهم.",
+      "date": "2026-12-08",
+      "links": {
+        "youtube": "https://www.youtube.com/shorts/-SfZSvRpgVI",
+        "instagram": "https://www.instagram.com/reel/DgqnT2jBa7l/",
+        "x": "https://x.com/kheet_ar/status/2130083364015128665"
+      }
+    }
+  ]
+}
