@@ -173,6 +173,34 @@
   .card-next:hover{border-color:rgba(255,255,255,.24);transform:none}
   .card-next h3{font-size:1.05rem;font-weight:600;color:#DCE6F3}
   .card-next p{color:var(--muted);font-size:.92rem}
+  .ep-date{font-size:.8rem;color:var(--muted)}
+  .ep-archive-title{font-size:1rem;font-weight:600;color:#DCE6F3;margin:26px 0 12px}
+  .ep-list{list-style:none;display:grid;gap:8px;padding:0;margin:0}
+  .ep-row{
+    display:flex;align-items:center;gap:12px;
+    border:1px solid var(--line);border-radius:12px;padding:10px 14px;
+    background:rgba(255,255,255,.02);
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .ep-row:hover{border-color:rgba(92,200,255,.35);background:rgba(92,200,255,.05)}
+  .ep-num{
+    flex:0 0 auto;min-width:30px;height:30px;border-radius:9px;
+    display:grid;place-items:center;font-size:.82rem;font-weight:600;color:var(--warm);
+    background:rgba(255,196,107,.1);border:1px solid rgba(255,196,107,.22);
+  }
+  .ep-body{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+  .ep-title{font-size:.95rem;font-weight:600;color:var(--text)}
+  .ep-meta{font-size:.78rem;color:var(--muted)}
+  .ep-links{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+  .ep-chip{
+    font-size:.8rem;color:#D7E3F2;border:1px solid var(--line-strong);
+    border-radius:8px;padding:4px 9px;
+  }
+  .ep-chip:hover{border-color:rgba(92,200,255,.5);background:rgba(92,200,255,.08)}
+  @media (max-width:560px){
+    .ep-row{flex-wrap:wrap}
+    .ep-links{justify-content:flex-start;width:100%}
+  }
 
   /* ---------- about ---------- */
   .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:start}
@@ -328,6 +356,7 @@
         <p>كل حلقة بتشرح مشكلة واحدة وطريقة التعامل معاها، والقايمة بتزيد كل يوم.</p>
       </div>
       <div class="grid" id="tool-grid"></div>
+      <div id="ep-archive"></div>
     </div>
   </section>
 
@@ -402,52 +431,9 @@
 
 <script>
   /* ==========================================================
-     القايمة بتاعت الحلقات. عشان تضيف أداة جديدة، ضيف عنصر جديد
-     في أول المصفوفة بنفس الشكل ده:
-     {
-       type: "نوع المشكلة",          // مثال: احتيال / كلمات سر / حسابات
-       title: "اسم الأداة أو الحيلة",
-       duration: "49 ثانية",
-       summary: "سطر واحد بيقول المشكلة",
-       points: ["خطوة", "خطوة", "خطوة"],
-       watch: { label: "شوف الحلقة على يوتيوب", url: "https://youtube.com/shorts/..." },  // رابط الفيديو المباشر
-       links: [{ label: "إكس", url: "https://x.com/..." }]   // لينكات إضافية اختيارية
-     }
+     الحلقات نفسها في ملف episodes.json جنب الصفحة.
+     عشان تضيف حلقة: ضيف عنصر واحد في المصفوفة، ومحتاجش تلمس الكود.
      ========================================================== */
-  const TOOLS = [
-    {
-      type: "احتيال",
-      title: "الاحتيال بالكود (OTP)",
-      duration: "49 ثانية",
-      summary: "حد بيتصل بيك ويقول إنه من البنك وعايز الكود اللي وصلك في رسالة، بحجة إنه بيأكد عملية أو بيوقف عملية مشبوهة.",
-      points: [
-        "البنك مش بيطلب منك الكود على التليفون، ومش بيطلب منك تقفل الخط.",
-        "الكود زي مفتاح شقتك: اللي معاه بيدخل، مهما كان الكلام مقنع.",
-        "لو اديت أي كود: اتصل بالبنك فورًا، أوقف الكارت، وغيّر كلمة السر من جهاز واثق."
-      ],
-      watch: { label: "شوف الحلقة على يوتيوب", url: "https://www.youtube.com/shorts/8gQNRzWRUi4" },
-      links: [
-        { label: "إنستجرام", url: "https://www.instagram.com/reel/Dgqm6A_xpuI/" },
-        { label: "إكس", url: "https://x.com/kheet_ar/status/2130076641154207960" }
-      ]
-    },
-    {
-      type: "احتيال",
-      title: "بيسلّم شاشتك: تطبيق التحكم عن بُعد",
-      duration: "45 ثانية",
-      summary: "حد بيتصل بيك ويقول إنه من البنك وعايزك تنزّل تطبيق صغير يساعده. التطبيق ده هو اللي بيسلّم شاشتك لحد تاني، ويشوف كل حاجة بتكتبها.",
-      points: [
-        "مفيش بنك بيطلب منك تنزّل تطبيق عشان يساعدك، ومفيش بنك بيطلب يشوف شاشتك.",
-        "التطبيق بيقرا الباسورد والكود اللي وصلك وانت بتكتبه، من غير ما تحس.",
-        "لو نزّلت تطبيق زي ده: افصل الجهاز من الإنترنت، شيل التطبيق، وغيّر كلمات السر من جهاز تاني، واتصل بالبنك."
-      ],
-      watch: { label: "شوف الحلقة على يوتيوب", url: "https://www.youtube.com/shorts/-SfZSvRpgVI" },
-      links: [
-        { label: "إنستجرام", url: "https://www.instagram.com/reel/DgqnT2jBa7l/" },
-        { label: "إكس", url: "https://x.com/kheet_ar/status/2130083364015128665" }
-      ]
-    }
-  ];
 
   /* حسابات المنصات. لو حساب لسه بيتفتح، خلي soon: true */
   const SOCIAL = [
@@ -470,25 +456,109 @@
 
   const play = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
 
-  function toolCard(t){
-    const links = (t.links || []).map(l =>
-      '<a class="chip-link" href="' + l.url + '" target="_blank" rel="noopener">' + l.label + '</a>'
-    ).join('');
-    const watch = t.watch
-      ? '<a class="card-watch" href="' + t.watch.url + '" target="_blank" rel="noopener">' + play + t.watch.label + '</a>'
-      : '';
-    const points = (t.points || []).map(p => '<li>' + p + '</li>').join('');
-    return '' +
-      '<article class="card reveal">' +
-        '<div class="card-top">' +
-          '<span class="badge">' + t.type + '</span>' +
-          (t.duration ? '<span class="duration">' + clock + t.duration + '</span>' : '') +
-        '</div>' +
-        '<h3>' + t.title + '</h3>' +
-        '<p class="summary">' + t.summary + '</p>' +
-        (points ? '<ul class="points">' + points + '</ul>' : '') +
-        ((watch || links) ? '<div class="card-links">' + watch + links + '</div>' : '') +
-      '</article>';
+  var PLATFORMS = [
+    { key: "youtube",   label: "يوتيوب",   watch: "شوف الحلقة على يوتيوب" },
+    { key: "instagram", label: "إنستجرام", watch: "شوف الحلقة على إنستجرام" },
+    { key: "x",         label: "إكس",      watch: "شوف البوست على إكس" },
+    { key: "tiktok",    label: "تيك توك",  watch: "شوف الحلقة على تيك توك" }
+  ];
+  var FEATURED = 3;
+  var MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+
+  function esc(t){
+    return String(t == null ? "" : t).replace(/[&<>"]/g, function(c){
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c];
+    });
+  }
+
+  function epDate(d){
+    var p = String(d || "").split("-");
+    if(p.length < 3) return "";
+    var m = parseInt(p[1], 10), day = parseInt(p[2], 10);
+    if(!m || m < 1 || m > 12 || !day) return "";
+    return day + " " + MONTHS[m - 1] + " " + p[0];
+  }
+
+  function epPlatforms(e){
+    var out = [];
+    PLATFORMS.forEach(function(p){
+      var url = e.links && e.links[p.key];
+      if(url) out.push({ p: p, url: url });
+    });
+    return out;
+  }
+
+  function epCardLinks(e){
+    var list = epPlatforms(e);
+    if(!list.length) return "";
+    var primary = list.shift();
+    var html = '<a class="card-watch" href="' + esc(primary.url) + '" target="_blank" rel="noopener">' + play + esc(primary.p.watch) + '</a>';
+    list.forEach(function(it){
+      html += '<a class="chip-link" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.p.label) + '</a>';
+    });
+    return html;
+  }
+
+  function episodeCard(e){
+    var links = epCardLinks(e);
+    return '<article class="card reveal">' +
+      '<div class="card-top">' +
+        '<span class="badge">الحلقة ' + esc(e.number) + '</span>' +
+        '<span class="ep-date">' + esc(epDate(e.date)) + '</span>' +
+      '</div>' +
+      '<h3>' + esc(e.title) + '</h3>' +
+      '<p class="summary">' + esc(e.description) + '</p>' +
+      (links ? '<div class="card-links">' + links + '</div>' : '') +
+    '</article>';
+  }
+
+  function episodeRow(e){
+    var chips = "";
+    epPlatforms(e).forEach(function(it){
+      chips += '<a class="ep-chip" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.p.label) + '</a>';
+    });
+    return '<li class="ep-row">' +
+      '<span class="ep-num">' + esc(e.number) + '</span>' +
+      '<span class="ep-body">' +
+        '<span class="ep-title">' + esc(e.title) + '</span>' +
+        '<span class="ep-meta">' + esc(epDate(e.date)) + '</span>' +
+      '</span>' +
+      (chips ? '<span class="ep-links">' + chips + '</span>' : '') +
+    '</li>';
+  }
+
+  var NEXT_CARD =
+    '<article class="card card-next reveal">' +
+      '<h3>حلقة جديدة كل يوم</h3>' +
+      '<p>كل أداة أو عملية احتيال بتتشرح بتتضاف هنا. تابعنا عشان متفوّتش اللي جاي.</p>' +
+      '<div class="card-links" style="border:0;padding-top:0;margin-top:14px">' +
+        '<a class="chip-link" href="https://www.instagram.com/kheet_ar/" target="_blank" rel="noopener">إنستجرام</a>' +
+        '<a class="chip-link" href="https://x.com/kheet_ar" target="_blank" rel="noopener">إكس</a>' +
+      '</div>' +
+    '</article>';
+
+  function renderEpisodes(list){
+    var grid = document.getElementById('tool-grid');
+    var archive = document.getElementById('ep-archive');
+    if(!grid) return;
+    if(!list || !list.length){
+      grid.innerHTML =
+        '<article class="card reveal">' +
+          '<h3>القايمة مش راضية تتحمّل</h3>' +
+          '<p class="summary">مفيش حلقات ظاهرة دلوقتي. جرّب تعمل تحديث للصفحة بعد شوية.</p>' +
+        '</article>' + NEXT_CARD;
+      if(archive) archive.innerHTML = '';
+      return;
+    }
+    var sorted = list.slice().sort(function(a, b){ return (b.number || 0) - (a.number || 0); });
+    var featured = sorted.slice(0, FEATURED);
+    var older = sorted.slice(FEATURED);
+    grid.innerHTML = featured.map(episodeCard).join('') + NEXT_CARD;
+    if(archive){
+      archive.innerHTML = older.length
+        ? '<h3 class="ep-archive-title">حلقات أقدم</h3><ul class="ep-list">' + older.map(episodeRow).join('') + '</ul>'
+        : '';
+    }
   }
 
   function socialCard(s){
@@ -504,36 +574,37 @@
     return '<a class="social reveal" href="' + s.url + '" target="_blank" rel="noopener">' + inner + '</a>';
   }
 
-  document.getElementById('tool-grid').innerHTML =
-    TOOLS.map(toolCard).join('') +
-    '<article class="card card-next reveal">' +
-      '<h3>حلقة جديدة كل يوم</h3>' +
-      '<p>كل أداة أو عملية احتيال بتتشرح بتتضاف هنا. تابعنا عشان متفوّتش اللي جاي.</p>' +
-      '<div class="card-links" style="border:0;padding-top:0;margin-top:14px">' +
-        '<a class="chip-link" href="https://www.instagram.com/kheet_ar/" target="_blank" rel="noopener">إنستجرام</a>' +
-        '<a class="chip-link" href="https://x.com/kheet_ar" target="_blank" rel="noopener">إكس</a>' +
-      '</div>' +
-    '</article>';
+  /* الحلقات بتتحمّل من episodes.json، ولو الملف مش متاح بنقولها بصراحة */
+  fetch('episodes.json', { cache: 'no-store' })
+    .then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); })
+    .then(function(d){ renderEpisodes(d && d.episodes); observeReveals(); })
+    .catch(function(){ renderEpisodes([]); observeReveals(); });
 
   document.getElementById('social-grid').innerHTML = SOCIAL.map(socialCard).join('');
   document.getElementById('year').textContent = new Date().getFullYear();
   /* ===== حركة خفيفة عند النزول في الصفحة ===== */
-  (function(){
-    var els = document.querySelectorAll('.reveal');
+  var revealIO = null;
+  function observeReveals(){
+    var els = document.querySelectorAll('.reveal:not(.in)');
     if(!('IntersectionObserver' in window)){
       els.forEach(function(e){ e.classList.add('in'); });
       return;
     }
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
-      });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.12 });
+    if(!revealIO){
+      revealIO = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){ en.target.classList.add('in'); revealIO.unobserve(en.target); }
+        });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.12 });
+    }
     els.forEach(function(e, i){
+      if(e.dataset.rv) return;
+      e.dataset.rv = '1';
       e.style.transitionDelay = ((i % 3) * 70) + 'ms';
-      io.observe(e);
+      revealIO.observe(e);
     });
-  })();
+  }
+  observeReveals();
 
   /* ===== مشهد الهيرو ثلاثي الأبعاد =====
      خيط رئيسي بيتسحب من الضلمة، خيوط أرفع حواليه، وشبكة نقط بعيدة بتلمع.
