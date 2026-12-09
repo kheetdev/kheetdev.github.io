@@ -31,6 +31,20 @@
         "youtube": "https://www.youtube.com/shorts/fneFE72Bj4c",
         "x": "https://x.com/kheet_ar/status/2130355862585708687"
       }
+    },
+    {
+      "number": 4,
+      "title": "إضافة مجانية بتقفل الإعلانات والمتابعين",
+      "description": "الإعلانات اللي بتقفلك الصفحة والمتابعين اللي بياخدوا وراك في كل موقع، إضافة مفتوحة المصدر اسمها uBlock Origin بتقفلهم، وبتقفل كمان المواقع الخبيثة اللي بتفتح لوحدها. نزّلها من متجر فايرفوكس الرسمي، وخد بالك من الإضافات اللي شبهها بالاسم.",
+      "date": "2026-12-09",
+      "links": {
+        "youtube": "https://www.youtube.com/shorts/Vw7IaCR_hIM",
+        "x": "https://x.com/kheet_ar/status/2130715474501742781"
+      },
+      "tool": {
+        "install": "https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/",
+        "source": "https://github.com/gorhill/uBlock"
+      }
     }
   ]
 }
