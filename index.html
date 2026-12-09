@@ -150,6 +150,17 @@
   }
   .card-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
   .card-links .card-watch{flex:1 1 100%;justify-content:center}
+  .card-tool{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+  .card-tool .tool-label{font-size:.72rem;letter-spacing:.04em;color:var(--muted)}
+  .tool-link{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:.85rem;font-weight:600;color:var(--warm);
+    border:1px solid rgba(255,196,107,.45);border-radius:9px;padding:6px 12px;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .tool-link:hover{border-color:rgba(255,196,107,.85);background:rgba(255,196,107,.1)}
+  .tool-link.alt{color:#D7E3F2;border-color:var(--line-strong);font-weight:500}
+  .tool-link.alt:hover{border-color:rgba(92,200,255,.5);background:rgba(92,200,255,.08)}
   .chip-link{
     display:inline-flex;align-items:center;gap:7px;
     font-size:.85rem;color:#D7E3F2;
@@ -499,6 +510,23 @@
     return html;
   }
 
+  /* لينك الأداة الرسمية: اختياري لكل حلقة، وبيرسم زرار تحت الوصف */
+  var TOOL_LINKS = [
+    { key: "install", label: "نزّل الأداة", cls: "" },
+    { key: "source", label: "الكود المصدري", cls: " alt" }
+  ];
+
+  function epToolLinks(e){
+    var t = e.tool || {};
+    var out = "";
+    TOOL_LINKS.forEach(function(tl){
+      var url = t[tl.key];
+      if(!url) return;
+      out += '<a class="tool-link' + tl.cls + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(tl.label) + '</a>';
+    });
+    return out ? '<div class="card-tool"><span class="tool-label">الأداة الرسمية</span>' + out + '</div>' : "";
+  }
+
   function episodeCard(e){
     var links = epCardLinks(e);
     return '<article class="card reveal">' +
@@ -508,6 +536,7 @@
       '</div>' +
       '<h3>' + esc(e.title) + '</h3>' +
       '<p class="summary">' + esc(e.description) + '</p>' +
+      epToolLinks(e) +
       (links ? '<div class="card-links">' + links + '</div>' : '') +
     '</article>';
   }
@@ -517,6 +546,9 @@
     epPlatforms(e).forEach(function(it){
       chips += '<a class="ep-chip" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.p.label) + '</a>';
     });
+    if(e.tool && e.tool.install){
+      chips += '<a class="ep-chip" href="' + esc(e.tool.install) + '" target="_blank" rel="noopener">الأداة</a>';
+    }
     return '<li class="ep-row">' +
       '<span class="ep-num">' + esc(e.number) + '</span>' +
       '<span class="ep-body">' +
