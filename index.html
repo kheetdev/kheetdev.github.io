@@ -142,6 +142,7 @@
   .duration svg{opacity:.75}
   .card h3{font-size:1.22rem;margin-bottom:8px}
   .card .summary{color:#B9C6D8;font-size:.96rem}
+  .card .note{margin-top:10px;padding:10px 12px;border-inline-start:3px solid var(--accent);background:var(--accent-soft);color:#C7D4E6;font-size:.9rem;line-height:1.7;border-radius:10px}
   .points{margin-top:16px;display:grid;gap:10px;font-size:.92rem;color:var(--muted)}
   .points li{position:relative;padding-inline-start:18px;line-height:1.7}
   .points li::before{
@@ -536,6 +537,7 @@
       '</div>' +
       '<h3>' + esc(e.title) + '</h3>' +
       '<p class="summary">' + esc(e.description) + '</p>' +
+      (e.note ? '<p class="note">' + esc(e.note) + '</p>' : '') +
       epToolLinks(e) +
       (links ? '<div class="card-links">' + links + '</div>' : '') +
     '</article>';
