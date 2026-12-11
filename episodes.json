@@ -44,7 +44,8 @@
    "tool": {
     "install": "https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/",
     "source": "https://github.com/gorhill/uBlock"
-   }
+   },
+   "note": "توضيح: uBlock Origin بيطلب صلاحية «Access your data for all websites» عشان يقدر يمنع الإعلانات على أي موقع. دي الصلاحية الطبيعية لأي مانع إعلانات، وموزيلا نفسها بتقول كده في شرحها للصلاحيات. فلو شفت التحذير ده وقت التنزيل، مش معناه إن النسخة مزيفة — المهم إنك تنزّلها من متجر فايرفوكس الرسمي أو ريبو gorhill/uBlock."
   },
   {
    "number": 5,
