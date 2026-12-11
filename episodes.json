@@ -60,6 +60,20 @@
     "install": "https://play.google.com/store/apps/details?id=com.beemdevelopment.aegis",
     "source": "https://github.com/beemdevelopment/Aegis"
    }
+  },
+  {
+   "number": 6,
+   "title": "صورتك فيها بيانات مخفية؟",
+   "description": "الصورة اللي بتاخدها بموبايلك فيها بيانات مخفية: المكان والتوقيت. برنامج ExifTool المفتوح المصدر بيوريك البيانات دي وبيشيلها بأمر واحد من غير ما يبوّظ الصورة.",
+   "date": "2026-12-11",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/3gl1oyOII-E",
+    "x": "https://x.com/kheet_ar/status/2131441766570024969"
+   },
+   "tool": {
+    "install": "https://exiftool.org/",
+    "source": "https://github.com/exiftool/exiftool"
+   }
   }
  ]
 }
