@@ -74,6 +74,20 @@
     "install": "https://exiftool.org/",
     "source": "https://github.com/exiftool/exiftool"
    }
+  },
+  {
+   "number": 7,
+   "title": "الكود لوحده مش كفاية",
+   "description": "الكود اللي بيوصلك في رسالة ممكن حد يقراها لو خد رقمك أو طلّع شريحة جديدة بنفس الرقم. تطبيق Signal مفتوح المصدر فيه قفل تسجيل بالرقم السري، فالكود لوحده مش كفاية.",
+   "date": "2026-12-12",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/P1epdY6Sgvo",
+    "x": "https://x.com/kheet_ar/status/2131798377419706877"
+   },
+   "tool": {
+    "install": "https://play.google.com/store/apps/details?id=org.thoughtcrime.securesms",
+    "source": "https://github.com/signalapp/Signal-Android"
+   }
   }
  ]
 }
