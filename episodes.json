@@ -88,6 +88,20 @@
     "install": "https://play.google.com/store/apps/details?id=org.thoughtcrime.securesms",
     "source": "https://github.com/signalapp/Signal-Android"
    }
+  },
+  {
+   "number": 8,
+   "title": "تسريب واحد يفتح كل حاجة",
+   "description": "باسورد واحد في كل حاجة معناه إن تسريب واحد يفتح كل حساباتك. برنامج KeePassXC مفتوح المصدر بيولّد باسورد مختلف لكل حساب وبيحفظهم في ملف مشفّر على جهازك.",
+   "date": "2026-12-13",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/gPUH-UtMJUc",
+    "x": "https://x.com/kheet_ar/status/2132168547208192050"
+   },
+   "tool": {
+    "install": "https://keepassxc.org/download/",
+    "source": "https://github.com/keepassxreboot/keepassxc"
+   }
   }
  ]
 }
