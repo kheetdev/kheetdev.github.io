@@ -102,6 +102,20 @@
     "install": "https://keepassxc.org/download/",
     "source": "https://github.com/keepassxreboot/keepassxc"
    }
+  },
+  {
+   "number": 9,
+   "title": "ملفك مش بيعدّي على حد",
+   "description": "بتبعت صور وملفات من الموبايل للابتوب على واتساب أو تيليجرام؟ الملف بيعدّي على سيرفراتهم، والصور بتوصل مضغوطة. برنامج LocalSend مفتوح المصدر بيبعتها على نفس شبكة الواي فاي، من غير إنترنت ومن غير حساب، وبتوصل زي ما هي.",
+   "date": "2026-12-14",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/iatI31VnVQc",
+    "x": "https://x.com/kheet_ar/status/2132523768866341216"
+   },
+   "tool": {
+    "install": "https://localsend.org/download",
+    "source": "https://github.com/localsend/localsend"
+   }
   }
  ]
 }
