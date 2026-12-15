@@ -116,6 +116,21 @@
     "install": "https://localsend.org/download",
     "source": "https://github.com/localsend/localsend"
    }
+  },
+  {
+   "number": 10,
+   "title": "اسم مستخدم واحد يفتح حساباتك القديمة",
+   "description": "اسم المستخدم اللي بتستخدمه في كل حاجة ممكن يفتح باب لحد يعرف حساباتك القديمة اللي نسيتها. أداة Sherlock مفتوحة المصدر بتدور على الاسم ده في مئات المواقع وبتقولك فين الحساب موجود. شغّلها على اسمك إنت بس، ونزّل اللي محتاجه من الحساب قبل ما تمسحه، واقفل الباقي.",
+   "date": "2026-12-15",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/_eoqHV9qi7o",
+    "x": "https://x.com/kheet_ar/status/2132890612101951546"
+   },
+   "tool": {
+    "install": "https://pypi.org/project/sherlock-project/",
+    "source": "https://github.com/sherlock-project/sherlock"
+   },
+   "note": "نتيجة الأداة احتمال مش تأكيد، وفيه نتايج غلط. اتأكد قبل ما تعمل أي حاجة."
   }
  ]
 }
