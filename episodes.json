@@ -141,6 +141,20 @@
     "youtube": "https://www.youtube.com/shorts/8bNceCBflX4",
     "x": "https://x.com/kheet_ar/status/2133252653391978824"
    }
+  },
+  {
+   "number": 12,
+   "title": "تطبيقاتك بتتبعت نت وانت مش عارف",
+   "description": "كل تطبيق على تليفونك بيقدر يبعت نت في أي وقت، وانت مش عارف بيبعت إيه ولا لمين. تطبيق NetGuard مفتوح المصدر بيوريك كل تطبيق بيحاول يتصل بالنت، وبيخليك تمنع اللي مش محتاجه. نزّله من إف درويد أو من الريبو الرسمي، مش من جوجل بلاي، لأن نسخة المتجر ناقصة.",
+   "date": "2026-12-17",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/U6F4w8D2j_c",
+    "x": "https://x.com/kheet_ar/status/2133616175456362920"
+   },
+   "tool": {
+    "install": "https://f-droid.org/packages/eu.faircode.netguard/",
+    "source": "https://github.com/M66B/NetGuard"
+   }
   }
  ]
 }
