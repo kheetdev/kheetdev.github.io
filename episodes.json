@@ -155,6 +155,20 @@
     "install": "https://f-droid.org/packages/eu.faircode.netguard/",
     "source": "https://github.com/M66B/NetGuard"
    }
+  },
+  {
+   "number": 13,
+   "title": "شوف التطبيقات فيها كام متتبع معروف",
+   "description": "كل تطبيق على تليفونك شايل مكتبات جاهزة، وكتير منها معروف إنه بيتبع. تطبيق Exodus مفتوح المصدر بيقرا التطبيقات اللي على تليفونك ويوريك كل تطبيق فيه كام متتبع معروف ومنين، والصلاحيات اللي بياخدها.",
+   "date": "2026-12-18",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/LyZif49EHc0",
+    "x": "https://x.com/kheet_ar/status/2133976759154446688"
+   },
+   "tool": {
+    "install": "https://f-droid.org/packages/org.eu.exodus_privacy.exodusprivacy/",
+    "source": "https://github.com/Exodus-Privacy/exodus"
+   }
   }
  ]
 }
