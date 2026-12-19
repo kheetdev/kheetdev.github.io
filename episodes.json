@@ -169,6 +169,20 @@
     "install": "https://f-droid.org/packages/org.eu.exodus_privacy.exodusprivacy/",
     "source": "https://github.com/Exodus-Privacy/exodus"
    }
+  },
+  {
+   "number": 14,
+   "title": "طيب إيه الحل؟",
+   "description": "عرفت إن التطبيقات فيها متتبعات، بس إيه الحل؟ F-Droid متجر مفتوح المصدر، تطبيقات مفتوحة المصدر بس، وبيقولك مين فيه تتبع وبيخبيه عنك. نزّله من موقعه الرسمي، ولو التطبيق اللي بتستخدمه موجود هناك نزّله منه بدل نسخة المتجر، وبكده بتقلل اللي بيتبعك من غير ما تغيّر حياتك.",
+   "date": "2026-12-19",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/QPcykSZqeuE",
+    "x": "https://x.com/kheet_ar/status/2134337482539811100"
+   },
+   "tool": {
+    "install": "https://f-droid.org/packages/org.fdroid.fdroid/",
+    "source": "https://gitlab.com/fdroid/fdroidclient"
+   }
   }
  ]
 }
