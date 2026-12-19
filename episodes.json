@@ -169,6 +169,194 @@
     "install": "https://f-droid.org/packages/org.eu.exodus_privacy.exodusprivacy/",
     "source": "https://github.com/Exodus-Privacy/exodus"
    }
+  },
+  {
+   "number": 14,
+   "title": "طيب إيه الحل؟",
+   "description": "عرفت إن التطبيقات فيها متتبعات، بس إيه الحل؟ F-Droid متجر مفتوح المصدر، تطبيقات مفتوحة المصدر بس، وبيقولك مين فيه تتبع وبيخبيه عنك. نزّله من موقعه الرسمي، ولو التطبيق اللي بتستخدمه موجود هناك نزّله منه بدل نسخة المتجر، وبكده بتقلل اللي بيتبعك من غير ما تغيّر حياتك.",
+   "date": "2026-12-19",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/QPcykSZqeuE",
+    "x": "https://x.com/kheet_ar/status/2134337482539811100"
+   },
+   "tool": {
+    "install": "https://f-droid.org/packages/org.fdroid.fdroid/",
+    "source": "https://gitlab.com/fdroid/fdroidclient"
+   }
+  }
+ ]
+}
+{
+ "episodes": [
+  {
+   "number": 1,
+   "title": "الكود اللي وصلك زي مفتاح شقتك",
+   "description": "لو حد اتصل بيك وقال إنه من البنك وعايز الكود اللي وصلك، ده مش البنك. البنك مش بيطلب منك الكود على التليفون، ومش بيطلب منك تقفل الخط.",
+   "date": "2026-12-08",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/8gQNRzWRUi4",
+    "instagram": "https://www.instagram.com/reel/Dgqm6A_xpuI/",
+    "x": "https://x.com/kheet_ar/status/2130076641154207960"
+   }
+  },
+  {
+   "number": 2,
+   "title": "التطبيق اللي بيسلّم شاشتك",
+   "description": "حد بيتصل بيك ويقول إنه من البنك وعايزك تنزّل تطبيق صغير يساعده. التطبيق ده هو اللي بيسلّم شاشتك، ويشوف الباسورد والكود وانت بتكتبهم.",
+   "date": "2026-12-08",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/-SfZSvRpgVI",
+    "instagram": "https://www.instagram.com/reel/DgqnT2jBa7l/",
+    "x": "https://x.com/kheet_ar/status/2130083364015128665"
+   }
+  },
+  {
+   "number": 3,
+   "title": "الإشعار مش رصيد",
+   "description": "حد بيكلمك ويقولك إنه حوّلتلك فلوس بالغلط وبيبعتلك صورة إشعار تحويل، فتتحوّل انت فلوسك. الإشعار مش رصيد، والرصيد هو اللي بتشوفه بعينك جوه التطبيق.",
+   "date": "2026-12-08",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/fneFE72Bj4c",
+    "x": "https://x.com/kheet_ar/status/2130355862585708687"
+   }
+  },
+  {
+   "number": 4,
+   "title": "إضافة مجانية بتقفل الإعلانات والمتابعين",
+   "description": "الإعلانات اللي بتقفلك الصفحة والمتابعين اللي بياخدوا وراك في كل موقع، إضافة مفتوحة المصدر اسمها uBlock Origin بتقفلهم، وبتقفل كمان المواقع الخبيثة اللي بتفتح لوحدها. نزّلها من متجر فايرفوكس الرسمي، وخد بالك من الإضافات اللي شبهها بالاسم.",
+   "date": "2026-12-09",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/Vw7IaCR_hIM",
+    "x": "https://x.com/kheet_ar/status/2130715474501742781"
+   },
+   "tool": {
+    "install": "https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/",
+    "source": "https://github.com/gorhill/uBlock"
+   },
+   "note": "توضيح: uBlock Origin بيطلب صلاحية «Access your data for all websites» عشان يقدر يمنع الإعلانات على أي موقع. دي الصلاحية الطبيعية لأي مانع إعلانات، وموزيلا نفسها بتقول كده في شرحها للصلاحيات. فلو شفت التحذير ده وقت التنزيل، مش معناه إن النسخة مزيفة — المهم إنك تنزّلها من متجر فايرفوكس الرسمي أو ريبو gorhill/uBlock."
+  },
+  {
+   "number": 5,
+   "title": "كود في رسالة؟ التطبيق اللي بيولّد أكوادك بدل الرسايل",
+   "description": "الأكواد اللي بتوصلك في رسالة ممكن حد يقراها لو خد رقمك أو طلّع شريحة جديدة بنفس الرقم. تطبيق Aegis Authenticator المفتوح المصدر بيولّد الأكواد على تليفونك بدل الرسايل.",
+   "date": "2026-12-10",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/SyqfMpieZns",
+    "x": "https://x.com/kheet_ar/status/2131074426498073048"
+   },
+   "tool": {
+    "install": "https://play.google.com/store/apps/details?id=com.beemdevelopment.aegis",
+    "source": "https://github.com/beemdevelopment/Aegis"
+   }
+  },
+  {
+   "number": 6,
+   "title": "صورتك فيها بيانات مخفية؟",
+   "description": "الصورة اللي بتاخدها بموبايلك فيها بيانات مخفية: المكان والتوقيت. برنامج ExifTool المفتوح المصدر بيوريك البيانات دي وبيشيلها بأمر واحد من غير ما يبوّظ الصورة.",
+   "date": "2026-12-11",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/3gl1oyOII-E",
+    "x": "https://x.com/kheet_ar/status/2131441766570024969"
+   },
+   "tool": {
+    "install": "https://exiftool.org/",
+    "source": "https://github.com/exiftool/exiftool"
+   }
+  },
+  {
+   "number": 7,
+   "title": "الكود لوحده مش كفاية",
+   "description": "الكود اللي بيوصلك في رسالة ممكن حد يقراها لو خد رقمك أو طلّع شريحة جديدة بنفس الرقم. تطبيق Signal مفتوح المصدر فيه قفل تسجيل بالرقم السري، فالكود لوحده مش كفاية.",
+   "date": "2026-12-12",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/P1epdY6Sgvo",
+    "x": "https://x.com/kheet_ar/status/2131798377419706877"
+   },
+   "tool": {
+    "install": "https://play.google.com/store/apps/details?id=org.thoughtcrime.securesms",
+    "source": "https://github.com/signalapp/Signal-Android"
+   }
+  },
+  {
+   "number": 8,
+   "title": "تسريب واحد يفتح كل حاجة",
+   "description": "باسورد واحد في كل حاجة معناه إن تسريب واحد يفتح كل حساباتك. برنامج KeePassXC مفتوح المصدر بيولّد باسورد مختلف لكل حساب وبيحفظهم في ملف مشفّر على جهازك.",
+   "date": "2026-12-13",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/gPUH-UtMJUc",
+    "x": "https://x.com/kheet_ar/status/2132168547208192050"
+   },
+   "tool": {
+    "install": "https://keepassxc.org/download/",
+    "source": "https://github.com/keepassxreboot/keepassxc"
+   }
+  },
+  {
+   "number": 9,
+   "title": "ملفك مش بيعدّي على حد",
+   "description": "بتبعت صور وملفات من الموبايل للابتوب على واتساب أو تيليجرام؟ الملف بيعدّي على سيرفراتهم، والصور بتوصل مضغوطة. برنامج LocalSend مفتوح المصدر بيبعتها على نفس شبكة الواي فاي، من غير إنترنت ومن غير حساب، وبتوصل زي ما هي.",
+   "date": "2026-12-14",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/iatI31VnVQc",
+    "x": "https://x.com/kheet_ar/status/2132523768866341216"
+   },
+   "tool": {
+    "install": "https://localsend.org/download",
+    "source": "https://github.com/localsend/localsend"
+   }
+  },
+  {
+   "number": 10,
+   "title": "اسم مستخدم واحد يفتح حساباتك القديمة",
+   "description": "اسم المستخدم اللي بتستخدمه في كل حاجة ممكن يفتح باب لحد يعرف حساباتك القديمة اللي نسيتها. أداة Sherlock مفتوحة المصدر بتدور على الاسم ده في مئات المواقع وبتقولك فين الحساب موجود. شغّلها على اسمك إنت بس، ونزّل اللي محتاجه من الحساب قبل ما تمسحه، واقفل الباقي.",
+   "date": "2026-12-15",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/_eoqHV9qi7o",
+    "x": "https://x.com/kheet_ar/status/2132890612101951546"
+   },
+   "tool": {
+    "install": "https://pypi.org/project/sherlock-project/",
+    "source": "https://github.com/sherlock-project/sherlock"
+   },
+   "note": "نتيجة الأداة احتمال مش تأكيد، وفيه نتايج غلط. اتأكد قبل ما تعمل أي حاجة."
+  },
+  {
+   "number": 11,
+   "title": "راجع إعدادات الدومين بعد تغيير الاستضافة",
+   "description": "غيّرت الاستضافة؟ راجع سجلات الدي إن إس للدومين اللي بتديره. خد نسخة من الإعدادات الأول، وشوف كل سجل مربوط بأنهي خدمة. لو مش عارف السجل بيعمل إيه، سيبه. لو اتأكدت إن الخدمة اتلغت ومفيش حاجة معتمدة عليه، غيّر سجل واحد في المرة، اختبر الموقع أو الإيميل، وسجّل اللي اتغيّر. لو حصلت مشكلة، رجّع الإعداد من النسخة.",
+   "date": "2026-12-16",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/8bNceCBflX4",
+    "x": "https://x.com/kheet_ar/status/2133252653391978824"
+   }
+  },
+  {
+   "number": 12,
+   "title": "تطبيقاتك بتتبعت نت وانت مش عارف",
+   "description": "كل تطبيق على تليفونك بيقدر يبعت نت في أي وقت، وانت مش عارف بيبعت إيه ولا لمين. تطبيق NetGuard مفتوح المصدر بيوريك كل تطبيق بيحاول يتصل بالنت، وبيخليك تمنع اللي مش محتاجه. نزّله من إف درويد أو من الريبو الرسمي، مش من جوجل بلاي، لأن نسخة المتجر ناقصة.",
+   "date": "2026-12-17",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/U6F4w8D2j_c",
+    "x": "https://x.com/kheet_ar/status/2133616175456362920"
+   },
+   "tool": {
+    "install": "https://f-droid.org/packages/eu.faircode.netguard/",
+    "source": "https://github.com/M66B/NetGuard"
+   }
+  },
+  {
+   "number": 13,
+   "title": "شوف التطبيقات فيها كام متتبع معروف",
+   "description": "كل تطبيق على تليفونك شايل مكتبات جاهزة، وكتير منها معروف إنه بيتبع. تطبيق Exodus مفتوح المصدر بيقرا التطبيقات اللي على تليفونك ويوريك كل تطبيق فيه كام متتبع معروف ومنين، والصلاحيات اللي بياخدها.",
+   "date": "2026-12-18",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/LyZif49EHc0",
+    "x": "https://x.com/kheet_ar/status/2133976759154446688"
+   },
+   "tool": {
+    "install": "https://f-droid.org/packages/org.eu.exodus_privacy.exodusprivacy/",
+    "source": "https://github.com/Exodus-Privacy/exodus"
+   }
   }
  ]
 }
