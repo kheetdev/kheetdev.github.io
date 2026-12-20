@@ -183,6 +183,20 @@
     "install": "https://f-droid.org/packages/org.fdroid.fdroid/",
     "source": "https://gitlab.com/fdroid/fdroidclient"
    }
+  },
+  {
+   "number": 15,
+   "title": "مين بيجيب لك التحديث؟",
+   "description": "بقى عندك تطبيقات مفتوحة المصدر، بس مين بيجيب لك التحديثات؟ نسخة قديمة فيها ثغرة اتقفلت من شهور هي أخطر من أي متتبع. Obtainium تطبيق مفتوح المصدر بيجيب التحديث من مصدر التطبيق نفسه، من غير حساب جوجل ومفيش متجر في النص بيقرر بدالك.",
+   "date": "2026-12-20",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/gdcRJu4kvis",
+    "x": "https://x.com/kheet_ar/status/2134696638241542354"
+   },
+   "tool": {
+    "install": "https://github.com/ImranR98/Obtainium/releases",
+    "source": "https://github.com/ImranR98/Obtainium"
+   }
   }
  ]
 }
