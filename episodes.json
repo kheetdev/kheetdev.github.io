@@ -297,6 +297,20 @@
     "youtube": "https://www.youtube.com/shorts/HdHw4dBXnGk",
     "x": "https://x.com/kheet_ar/status/2138321537744928884"
    }
+  },
+  {
+   "number": 26,
+   "title": "الكاميرا اللي على تليفونك بتشوف كل صورة؟ Open Camera",
+   "description": "الكاميرا اللي جاية مع تليفونك بتشوف كل صورة بتاخدها، وانت مش عارف الصلاحيات اللي عندها ولا بتبعت حاجة. فيه تطبيق كاميرا مفتوح المصدر اسمه Open Camera، من مطور واحد، ومن غير إعلانات، ومش محتاج حساب ولا تسجيل دخول.\n\nبيصوّر بكل إعدادات الكاميرا، وفيه اختيار بيشيل بيانات الصورة، زي المكان والتوقيت، قبل ما تبعتها، وبيشتغل من أندرويد ستة وطالع.\n\nالقاعدة: تطبيق مش طالب صلاحية إنترنت، مش قادر يرفع صورتك.\n\nنزّله من F-Droid، وهو مجاني هناك، ولو عايز خليه الكاميرا الافتراضية.",
+   "date": "2026-12-31",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/4FZTQKt99zk",
+    "x": "https://x.com/kheet_ar/status/2138686597893599565"
+   },
+   "tool": {
+    "install": "https://f-droid.org/packages/net.sourceforge.opencamera/",
+    "source": "https://sourceforge.net/p/opencamera/code/"
+   }
   }
  ]
 }
