@@ -311,6 +311,20 @@
     "install": "https://f-droid.org/packages/net.sourceforge.opencamera/",
     "source": "https://sourceforge.net/p/opencamera/code/"
    }
+  },
+  {
+   "number": 27,
+   "title": "ملاحظات أول السنة بتتكتب وتفضل معاك؟ Markor",
+   "description": "ملاحظات أول السنة بتتكتب وتفضل معاك، ومحتاجة حاجة واحدة: محرر نصوص مفتوح المصدر اسمه Markor. شغال من غير نت، وملاحظاتك بتتخزن نص عادي في ملف على تليفونك، مش في حساب عند حد.\n\nتفتح الملف على أي جهاز، وتنقله زي ما تحب، وتقفله بكلمة سر.\n\nالقاعدة: ملاحظاتك في ملف على تليفونك، مش في حساب عند حد.\n\nنزّله من F-Droid، واعمل فولدر واحد للملاحظات، وابدأ بورقة واحدة.\n\n#خيط #ملاحظات #مفتوح_المصدر #مصر",
+   "date": "2027-01-01",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/Qep5Nxe1SyU",
+    "x": "https://x.com/kheet_ar/status/2139048586801238519"
+   },
+   "tool": {
+    "install": "https://f-droid.org/packages/net.gsantner.markor/",
+    "source": "https://github.com/gsantner/markor"
+   }
   }
  ]
 }
